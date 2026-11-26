@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Thanks</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:sans-serif;
+    background:white;
+}
+
+#login{
+    text-align:center;
+}
+
+input{
+    padding:10px;
+    font-size:18px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:18px;
+    margin-left:10px;
+}
+
+#message{
+    display:none;
+    font-size:48px;
+    font-weight:bold;
+    text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+    <h2>合言葉を入力してください</h2>
+    <input type="password" id="pw">
+    <button onclick="checkPassword()">表示</button>
+    <p id="error" style="color:red;"></p>
+</div>
+
+<div id="message">
+    1年間ありがとうございました
+</div>
+
+<script>
+function checkPassword() {
+
+    const correctPassword = "2026";
+
+    const input = document.getElementById("pw").value;
+
+    if(input === correctPassword){
+        document.getElementById("login").style.display = "none";
+        document.getElementById("message").style.display = "block";
+    }else{
+        document.getElementById("error").textContent =
+            "パスワードが違います";
+    }
+}
+</script>
+
+</body>
+</html>
