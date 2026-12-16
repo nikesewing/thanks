@@ -9,7 +9,10 @@
 
 <style>
 
-/* 全体 */
+/* =========================
+   全体設定
+========================= */
+
 *{
     box-sizing:border-box;
 }
@@ -20,16 +23,16 @@ body{
     width:100%;
     height:100%;
     font-family:sans-serif;
-    background:#ffffff;
+    background:white;
     overflow:hidden;
 }
 
-/* 非表示のページは必ず隠す */
 [hidden]{
     display:none !important;
 }
 
-/* 3つのページを独立して管理 */
+/* ページ共通 */
+
 #login,
 #message,
 #page3{
@@ -37,7 +40,6 @@ body{
     inset:0;
     width:100%;
     height:100%;
-    background:#ffffff;
 }
 
 /* =========================
@@ -51,6 +53,7 @@ body{
     align-items:center;
     text-align:center;
     padding:20px;
+    background:white;
 }
 
 #login h2{
@@ -86,12 +89,13 @@ button:hover{
 }
 
 /* =========================
-   2枚目：感謝メッセージ
+   2枚目：お礼メッセージ
 ========================= */
 
 #message{
     overflow-y:auto;
     text-align:center;
+    background:white;
     overscroll-behavior:contain;
 }
 
@@ -102,7 +106,6 @@ button:hover{
     justify-content:center;
     align-items:center;
     padding:30px 20px;
-    text-align:center;
 }
 
 #message-main h1{
@@ -118,7 +121,10 @@ button:hover{
     margin:15px 0;
 }
 
-/* 最終問題 */
+/* =========================
+   Last Answer
+========================= */
+
 #answer-area{
     margin-top:18em;
     padding:30px 20px 100px;
@@ -147,44 +153,93 @@ button:hover{
     justify-content:center;
     align-items:center;
     text-align:center;
+
     padding:20px;
     overflow-y:auto;
+
+    position:fixed;
     isolation:isolate;
+
+    background:white;
 }
 
-/* シュトーレンの背景画像 */
+/* =========================
+   シュトーレン背景画像
+========================= */
+
 #page3::before{
     content:"";
+
     position:absolute;
     inset:0;
 
-    background-image:url("image.png");
+    background-image:url("./image.png");
     background-position:center;
     background-repeat:no-repeat;
     background-size:contain;
 
     opacity:0.5;
 
+    z-index:0;
     pointer-events:none;
-    z-index:-1;
 }
 
-/* 文字は透明にしない */
+/* 文字を画像の前面に表示 */
+
 #page3 h1,
-#page3 p{
+#page3 .final-message{
     position:relative;
     z-index:1;
 }
 
+/* Congratulations */
+
 #page3 h1{
     color:#ff6699;
+
     font-size:clamp(28px,7vw,42px);
-    margin-bottom:40px;
+
+    margin-top:0;
+    margin-bottom:30px;
+
+    text-shadow:
+        1px 1px 3px white;
 }
 
-#page3 p{
-    font-size:24px;
-    line-height:1.8;
+/* 最終説明文 */
+
+#page3 .final-message{
+    font-size:16px;
+    line-height:1.9;
+
+    color:#333333;
+
+    max-width:95%;
+
+    margin:0 auto;
+
+    text-align:center;
+
+    text-shadow:
+        1px 1px 3px white;
+}
+
+/* =========================
+   スマートフォン対応
+========================= */
+
+@media(max-width:600px){
+
+    #page3 h1{
+        font-size:30px;
+        margin-bottom:25px;
+    }
+
+    #page3 .final-message{
+        font-size:14px;
+        line-height:1.9;
+    }
+
 }
 
 /* =========================
@@ -207,10 +262,14 @@ button:hover{
 }
 
 /* 左から飛ぶ紙吹雪 */
+
 @keyframes burstLeft{
 
     from{
-        transform:translate(0,0) rotate(0deg);
+        transform:
+            translate(0,0)
+            rotate(0deg);
+
         opacity:1;
     }
 
@@ -221,15 +280,21 @@ button:hover{
                 calc(-400px + 700px * var(--dy))
             )
             rotate(720deg);
+
         opacity:0;
     }
+
 }
 
 /* 右から飛ぶ紙吹雪 */
+
 @keyframes burstRight{
 
     from{
-        transform:translate(0,0) rotate(0deg);
+        transform:
+            translate(0,0)
+            rotate(0deg);
+
         opacity:1;
     }
 
@@ -240,8 +305,10 @@ button:hover{
                 calc(-400px + 700px * var(--dy))
             )
             rotate(-720deg);
+
         opacity:0;
     }
+
 }
 
 </style>
@@ -249,7 +316,11 @@ button:hover{
 
 <body>
 
-<!-- 紙吹雪 -->
+
+<!-- =========================
+     紙吹雪
+========================= -->
+
 <div id="confetti-container"></div>
 
 
@@ -259,14 +330,18 @@ button:hover{
 
 <div id="login">
 
-    <h2>合言葉を入力してください</h2>
+    <h2>
+        合言葉を入力してください
+    </h2>
 
     <input
         type="password"
         id="pw"
         placeholder="パスワード">
 
-    <button type="button" onclick="checkPassword()">
+    <button
+        type="button"
+        onclick="checkPassword()">
         表示
     </button>
 
@@ -276,7 +351,7 @@ button:hover{
 
 
 <!-- =========================
-     2枚目：感謝メッセージ
+     2枚目：お礼メッセージ
 ========================= -->
 
 <div id="message" hidden>
@@ -299,7 +374,7 @@ button:hover{
     </div>
 
 
-    <!-- 約10行下の最終問題 -->
+    <!-- 最終問題 -->
 
     <div id="answer-area">
 
@@ -340,8 +415,17 @@ button:hover{
         Congraturation!!!
     </h1>
 
-    <p>
-        このページを幹事or八木に見せてね
+    <p class="final-message">
+
+        Last Answerは坑道<br><br>
+
+        シュトーレンはドイツ語で坑道という意味で、<br>
+        作ったお菓子を暗く涼しい坑道で寝かせておいた<br>
+        ことから、この名がつけられたそうです。<br><br>
+
+        先着3名様にシュトーレンの景品があるので、<br>
+        このページを幹事 or 八木 にお見せください。
+
     </p>
 
 </div>
@@ -357,7 +441,7 @@ const correctPassword = "2026";
 
 
 /* =========================
-   画面切り替え
+   ページ切り替え
 ========================= */
 
 function showPage(pageId){
@@ -376,7 +460,10 @@ function showPage(pageId){
     });
 
     if(pageId === "message"){
-        document.getElementById("message").scrollTop = 0;
+
+        document.getElementById("message")
+            .scrollTop = 0;
+
     }
 
 }
@@ -393,7 +480,8 @@ function checkPassword(){
 
     if(input === correctPassword){
 
-        document.getElementById("error").textContent = "";
+        document.getElementById("error")
+            .textContent = "";
 
         showPage("message");
 
@@ -401,7 +489,8 @@ function checkPassword(){
 
     }else{
 
-        document.getElementById("error").textContent =
+        document.getElementById("error")
+            .textContent =
             "パスワードが違います";
 
     }
@@ -426,7 +515,7 @@ document.getElementById("pw")
 
 
 /* =========================
-   最終問題の正解判定
+   Last Answer 判定
 ========================= */
 
 document.getElementById("answer-form")
@@ -450,7 +539,8 @@ document.getElementById("answer-form")
     }else{
 
         document.getElementById("answer-error")
-            .textContent = "答えが違います";
+            .textContent =
+            "答えが違います";
 
     }
 
@@ -483,9 +573,11 @@ function launchConfetti(){
         piece.className = "confetti";
 
         piece.style.background =
-            colors[Math.floor(
-                Math.random()*colors.length
-            )];
+            colors[
+                Math.floor(
+                    Math.random()*colors.length
+                )
+            ];
 
         piece.style.setProperty(
             "--dx",
@@ -518,7 +610,9 @@ function launchConfetti(){
         container.appendChild(piece);
 
         setTimeout(function(){
+
             piece.remove();
+
         },3000);
 
     }
@@ -526,7 +620,10 @@ function launchConfetti(){
 }
 
 
-/* 最初は必ず1枚目だけ表示 */
+/* =========================
+   初期画面
+========================= */
+
 showPage("login");
 
 </script>
