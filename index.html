@@ -218,4 +218,301 @@ button:hover{
                 calc(-300px - 500px * var(--dx)),
                 calc(-400px + 700px * var(--dy))
             )
-  
+            rotate(-720deg);
+
+        opacity:0;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- 紙吹雪 -->
+
+<div id="confetti-container"></div>
+
+
+
+<!-- 1枚目：パスワード画面 -->
+
+<div id="login">
+
+    <h2>合言葉を入力してください</h2>
+
+    <input
+        type="password"
+        id="pw"
+        placeholder="パスワード">
+
+    <button type="button" onclick="checkPassword()">
+        表示
+    </button>
+
+    <p id="error"></p>
+
+</div>
+
+
+
+<!-- 2枚目：感謝メッセージ -->
+
+<div id="message" hidden>
+
+
+    <div id="message-main">
+
+        <h1>
+            🎉 2026年もありがとうございました！ 🎉
+        </h1>
+
+        <p>
+            正月から大晦日まで振り返り、<br>
+            忘年会を楽しんでください。
+        </p>
+
+        <p>
+            2027年もよろしくお願いします！
+        </p>
+
+    </div>
+
+
+
+    <!-- 約10行下の最終問題 -->
+
+    <div id="answer-area">
+
+        <h2>
+            Last Answer: 〇〇〇゛〇
+        </h2>
+
+        <form id="answer-form">
+
+            <input
+                type="text"
+                id="answer"
+                placeholder="解答を入力してください"
+                autocomplete="off">
+
+            <br><br>
+
+            <button type="submit">
+                解答する
+            </button>
+
+        </form>
+
+        <p id="answer-error"></p>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- 3枚目：最終画面 -->
+
+<div id="page3" hidden>
+
+    <h1>
+        Congraturation
+    </h1>
+
+    <p>
+        このページを幹事or八木に見せてね
+    </p>
+
+</div>
+
+
+
+<script>
+
+
+/* 正しいパスワード */
+
+const correctPassword = "2026";
+
+
+/* 画面切り替え */
+
+function showPage(pageId){
+
+    const pages = [
+        "login",
+        "message",
+        "page3"
+    ];
+
+    pages.forEach(function(id){
+
+        document.getElementById(id).hidden =
+            (id !== pageId);
+
+    });
+
+    if(pageId === "message"){
+
+        document.getElementById("message").scrollTop = 0;
+
+    }
+
+}
+
+
+/* パスワード判定 */
+
+function checkPassword(){
+
+    const input =
+        document.getElementById("pw").value;
+
+    if(input === correctPassword){
+
+        document.getElementById("error").textContent = "";
+
+        showPage("message");
+
+        launchConfetti();
+
+    }else{
+
+        document.getElementById("error").textContent =
+            "パスワードが違います";
+
+    }
+
+}
+
+
+/* Enterキーでもパスワード判定 */
+
+document.getElementById("pw")
+.addEventListener("keydown",function(event){
+
+    if(event.key === "Enter"){
+
+        event.preventDefault();
+
+        checkPassword();
+
+    }
+
+});
+
+
+/* 最終問題の正解判定 */
+
+document.getElementById("answer-form")
+.addEventListener("submit",function(event){
+
+    event.preventDefault();
+
+    const answer =
+        document.getElementById("answer")
+        .value
+        .trim()
+        .normalize("NFKC");
+
+    if(answer === "こうどう"){
+
+        document.getElementById("answer-error")
+            .textContent = "";
+
+        showPage("page3");
+
+    }else{
+
+        document.getElementById("answer-error")
+            .textContent = "答えが違います";
+
+    }
+
+});
+
+
+/* 紙吹雪 */
+
+function launchConfetti(){
+
+    const container =
+        document.getElementById("confetti-container");
+
+    const colors = [
+        "#ff595e",
+        "#ffca3a",
+        "#8ac926",
+        "#1982c4",
+        "#6a4c93",
+        "#ff66cc"
+    ];
+
+    for(let i=0;i<200;i++){
+
+        const piece =
+            document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.background =
+            colors[Math.floor(
+                Math.random()*colors.length
+            )];
+
+        piece.style.setProperty(
+            "--dx",
+            Math.random()
+        );
+
+        piece.style.setProperty(
+            "--dy",
+            Math.random()
+        );
+
+        if(i < 100){
+
+            piece.style.left = "40px";
+            piece.style.bottom = "80px";
+
+            piece.style.animation =
+                "burstLeft 3s ease-out forwards";
+
+        }
+        else{
+
+            piece.style.right = "40px";
+            piece.style.bottom = "80px";
+
+            piece.style.animation =
+                "burstRight 3s ease-out forwards";
+
+        }
+
+        container.appendChild(piece);
+
+        setTimeout(function(){
+
+            piece.remove();
+
+        },3000);
+
+    }
+
+}
+
+
+/* 最初は必ず1枚目だけ表示 */
+
+showPage("login");
+
+
+</script>
+
+</body>
+</html>
