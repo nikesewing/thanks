@@ -1,11 +1,19 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>ありがとう</title>
 
 <style>
+
+/* 全体 */
+
+*{
+    box-sizing:border-box;
+}
 
 body{
     margin:0;
@@ -14,43 +22,111 @@ body{
     overflow:hidden;
 }
 
-/* 1枚目 */
-#login{
-    position:absolute;
+/* 非表示のページは必ず隠す */
+
+[hidden]{
+    display:none !important;
+}
+
+/* 共通ページ設定 */
+
+#login,
+#message,
+#page3{
+    position:fixed;
+    inset:0;
     width:100%;
     height:100%;
+    background:white;
+}
+
+/* 1枚目 */
+
+#login{
     display:flex;
     flex-direction:column;
     justify-content:center;
     align-items:center;
     text-align:center;
-}
-
-/* 2枚目 */
-#message{
-    display:none;
-    position:absolute;
-    inset:0;
-    overflow-y:auto;
-    text-align:center;
-    box-sizing:border-box;
-}
-
-/* 2枚目の最初の表示 */
-#message-main{
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    box-sizing:border-box;
     padding:20px;
 }
 
-/* 解答欄 */
+#login h2{
+    font-size:24px;
+}
+
+/* 入力欄 */
+
+input{
+    font-size:20px;
+    padding:12px;
+    margin:10px;
+    max-width:85%;
+    border:1px solid #999;
+    border-radius:8px;
+}
+
+/* ボタン */
+
+button{
+    font-size:20px;
+    padding:12px 30px;
+    border-radius:8px;
+    border:1px solid #999;
+    background:#f5f5f5;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#eeeeee;
+}
+
+/* エラー */
+
+#error,
+#answer-error{
+    color:red;
+    font-size:18px;
+}
+
+/* 2枚目 */
+
+#message{
+    overflow-y:auto;
+    text-align:center;
+    overscroll-behavior:contain;
+}
+
+/* 感謝メッセージ */
+
+#message-main{
+    min-height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:30px 20px;
+    text-align:center;
+}
+
+#message-main h1{
+    color:#ff6699;
+    font-size:clamp(28px,6vw,48px);
+    line-height:1.5;
+    margin-bottom:30px;
+}
+
+#message-main p{
+    font-size:clamp(18px,4vw,24px);
+    line-height:1.8;
+    margin:15px 0;
+}
+
+/* 最終問題 */
+
 #answer-area{
     margin-top:18em;
-    padding:20px 20px 100px;
+    padding:30px 20px 100px;
     text-align:center;
 }
 
@@ -60,23 +136,27 @@ body{
     margin-bottom:30px;
 }
 
+#answer{
+    width:280px;
+    max-width:85%;
+    text-align:center;
+}
+
 /* 3枚目 */
+
 #page3{
-    display:none;
-    position:absolute;
-    inset:0;
+    display:flex;
     flex-direction:column;
     justify-content:center;
     align-items:center;
     text-align:center;
     padding:20px;
-    box-sizing:border-box;
     overflow-y:auto;
 }
 
 #page3 h1{
-    font-size:40px;
     color:#ff6699;
+    font-size:clamp(28px,7vw,42px);
     margin-bottom:40px;
 }
 
@@ -85,39 +165,14 @@ body{
     line-height:1.8;
 }
 
-input{
-    font-size:20px;
-    padding:10px;
-    margin:10px;
-    max-width:80%;
-}
-
-button{
-    font-size:20px;
-    padding:10px 20px;
-    cursor:pointer;
-}
-
-#error,
-#answer-error{
-    color:red;
-}
-
-h1{
-    color:#ff6699;
-    font-size:48px;
-}
-
-p{
-    font-size:24px;
-    line-height:1.8;
-}
-
 /* 紙吹雪 */
+
 #confetti-container{
     position:fixed;
     inset:0;
     pointer-events:none;
+    overflow:hidden;
+    z-index:10;
 }
 
 .confetti{
@@ -127,7 +182,10 @@ p{
     opacity:1;
 }
 
+/* 左から飛ぶ紙吹雪 */
+
 @keyframes burstLeft{
+
     from{
         transform:translate(0,0) rotate(0deg);
         opacity:1;
@@ -145,7 +203,10 @@ p{
     }
 }
 
+/* 右から飛ぶ紙吹雪 */
+
 @keyframes burstRight{
+
     from{
         transform:translate(0,0) rotate(0deg);
         opacity:1;
@@ -157,225 +218,4 @@ p{
                 calc(-300px - 500px * var(--dx)),
                 calc(-400px + 700px * var(--dy))
             )
-            rotate(-720deg);
-
-        opacity:0;
-    }
-}
-
-</style>
-</head>
-
-<body>
-
-<div id="confetti-container"></div>
-
-
-<!-- 1枚目：パスワード入力 -->
-
-<div id="login">
-
-    <h2>合言葉を数字で入力してください</h2>
-
-    <input
-        type="password"
-        id="pw"
-        placeholder="パスワード">
-
-    <button onclick="checkPassword()">
-        表示
-    </button>
-
-    <p id="error"></p>
-
-</div>
-
-
-<!-- 2枚目：感謝メッセージ -->
-
-<div id="message-main">
-
-    <h1>🎉 2026年もありがとうございました！ 🎉</h1>
-
-    <p>
-        正月から大晦日まで振り返り、<br>
-        忘年会を楽しんでください。
-    </p>
-
-    <p>
-        2027年もよろしくお願いします！
-    </p>
-
-</div>
-
-
-    <!-- 約10行下の解答欄 -->
-
-    <div id="answer-area">
-
-        <h2>Last Answer: 〇〇〇゛〇</h2>
-
-        <form id="answer-form">
-
-            <input
-                type="text"
-                id="answer"
-                placeholder="解答を入力"
-                autocomplete="off">
-
-            <br><br>
-
-            <button type="submit">
-                解答する
-            </button>
-
-        </form>
-
-        <p id="answer-error"></p>
-
-    </div>
-
-</div>
-
-
-<!-- 3枚目：最終画面 -->
-
-<div id="page3">
-
-    <h1>Congraturation</h1>
-
-    <p>
-        このページを幹事or八木に見せてね
-    </p>
-
-</div>
-
-
-<script>
-
-/* パスワード */
-
-const correctPassword = "2026";
-
-function checkPassword(){
-
-    const input =
-        document.getElementById("pw").value;
-
-    if(input === correctPassword){
-
-        document.getElementById("login").style.display = "none";
-
-        document.getElementById("message").style.display = "block";
-
-        launchConfetti();
-
-    }else{
-
-        document.getElementById("error").textContent =
-            "パスワードが違います";
-
-    }
-}
-
-
-/* 最終問題の正解判定 */
-
-document.getElementById("answer-form")
-.addEventListener("submit",function(event){
-
-    event.preventDefault();
-
-    const answer =
-        document.getElementById("answer")
-        .value
-        .trim()
-        .normalize("NFKC");
-
-    if(answer === "こうどう"){
-
-        document.getElementById("message").style.display = "none";
-
-        document.getElementById("page3").style.display = "flex";
-
-        document.getElementById("answer-error").textContent = "";
-
-    }else{
-
-        document.getElementById("answer-error").textContent =
-            "答えが違います";
-
-    }
-
-});
-
-
-/* 紙吹雪 */
-
-function launchConfetti(){
-
-    const container =
-        document.getElementById("confetti-container");
-
-    const colors = [
-        "#ff595e",
-        "#ffca3a",
-        "#8ac926",
-        "#1982c4",
-        "#6a4c93",
-        "#ff66cc"
-    ];
-
-    for(let i=0;i<200;i++){
-
-        const piece =
-            document.createElement("div");
-
-        piece.className = "confetti";
-
-        piece.style.background =
-            colors[Math.floor(
-                Math.random()*colors.length
-            )];
-
-        piece.style.setProperty(
-            "--dx",
-            Math.random()
-        );
-
-        piece.style.setProperty(
-            "--dy",
-            Math.random()
-        );
-
-        if(i < 100){
-
-            piece.style.left = "40px";
-            piece.style.bottom = "80px";
-
-            piece.style.animation =
-                "burstLeft 3s ease-out forwards";
-
-        }
-        else{
-
-            piece.style.right = "40px";
-            piece.style.bottom = "80px";
-
-            piece.style.animation =
-                "burstRight 3s ease-out forwards";
-
-        }
-
-        container.appendChild(piece);
-
-        setTimeout(()=>{
-            piece.remove();
-        },3000);
-    }
-}
-
-</script>
-
-</body>
-</html>
+  
